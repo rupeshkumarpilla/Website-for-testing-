@@ -17,6 +17,10 @@
   --color-brass-soft: #f1e8d5;
   --color-botanical: #5d6251;
   --color-focus: #2f6fdb;
+
+  /* Navbar text color - darker for better contrast on warm backgrounds */
+  --color-navbar: #1a120a;
+  --color-navbar-soft: #3a3226;
   --color-error: #a4262c;
   --color-error-soft: #f9eceb;
 
@@ -24,8 +28,31 @@
   --color-accent-bright: var(--color-brass-bright);
   --color-accent-soft: var(--color-brass-soft);
 
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Typography System */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", Arial, sans-serif;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+
+  --text-hero: clamp(3.25rem, 7vw, 5.5rem);
+
+  --leading-tight: 1.05;
+  --leading-heading: 1.15;
+  --leading-body: 1.65;
+  --leading-interface: 1.3;
+
+  --tracking-tight: -0.035em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-label: 0.14em;
+
   --font-size-xs: clamp(0.7rem, 0.68rem + 0.1vw, 0.76rem);
   --font-size-sm: clamp(0.82rem, 0.79rem + 0.15vw, 0.9rem);
   --font-size-base: clamp(1rem, 0.96rem + 0.2vw, 1.06rem);
