@@ -5,17 +5,17 @@ import portionPackConcept from '../assets/product-portion-packs.svg';
 export const PRODUCT_VISUALS = Object.freeze({
   'glass-jars': Object.freeze({
     src: glassJarConcept,
-    alt: 'Illustrative concept of HONIESH glass jars with branded labels.',
+    alt: 'Illustrative concept of Honeish glass jars with branded labels.',
     caption: 'Glass jar packaging concept. Final jar design has not been finalized.',
   }),
   'honey-sticks': Object.freeze({
     src: honeyStickConcept,
-    alt: 'Illustrative concept of a HONIESH cylindrical honey stick container with individual sticks.',
+    alt: 'Illustrative concept of a Honeish cylindrical honey stick container with individual sticks.',
     caption: 'Honey stick packaging concept. Final packaging photography pending.',
   }),
   'portion-packs': Object.freeze({
     src: portionPackConcept,
-    alt: 'Illustrative concept of a HONIESH split-open portion-pack dispensing box.',
+    alt: 'Illustrative concept of a Honeish split-open portion-pack dispensing box.',
     caption: 'Portion-pack packaging concept showing the intended split-open dispensing design.',
   }),
 });

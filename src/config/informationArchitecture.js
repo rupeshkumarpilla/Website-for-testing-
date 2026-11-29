@@ -10,7 +10,7 @@ export const ENQUIRY_PATHS = Object.freeze([
   Object.freeze({
     id: 'retail-distribution',
     label: 'Retail and distribution enquiries',
-    description: 'Questions about carrying HONIESH products.',
+    description: 'Questions about carrying Honeish products.',
     destination: null,
     interfaceStatus: 'frontend-only',
     publicClaimStatus: 'must-not-claim-submission',

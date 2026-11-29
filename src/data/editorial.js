@@ -33,7 +33,7 @@ const SOURCE_USDA_FOODKEEPER = Object.freeze({
 });
 
 const SOURCE_HONIESH_CATALOGUE = Object.freeze({
-  label: 'HONIESH product catalogue — confirmed specifications',
+  label: 'Honeish product catalogue — confirmed specifications',
   url: '#/products',
 });
 
@@ -79,7 +79,7 @@ export const JOURNAL_ARTICLES = Object.freeze([
         heading: 'Crystallization is normal',
         paragraphs: Object.freeze([
           'Honey can form crystals over time. The National Honey Board describes crystallization as a natural process and notes that all honey will eventually crystallize, even when it is filtered.',
-          'A change in texture should not automatically be read as a change in quality. For HONIESH, product-specific descriptions remain pending review, so this article explains honey generally rather than describing any unconfirmed formulation.',
+          'A change in texture should not automatically be read as a change in quality. For Honeish, product-specific descriptions remain pending review, so this article explains honey generally rather than describing any unconfirmed formulation.',
         ]),
       }),
       Object.freeze({
@@ -91,13 +91,13 @@ export const JOURNAL_ARTICLES = Object.freeze([
         bullets: Object.freeze([
           'Crystals can appear gradually rather than all at once.',
           'Texture can vary between honeys and between containers.',
-          'HONIESH flavour formulations are not described here because confirmation is pending.',
+          'Honeish flavour formulations are not described here because confirmation is pending.',
         ]),
       }),
       Object.freeze({
         heading: 'Practical observations',
         paragraphs: Object.freeze([
-          'If a HONIESH concept jar is being assessed, record the visible texture and keep the packaging closed between uses. Any shelf-life, storage or quality claim for a specific product needs review before publication.',
+          'If a Honeish concept jar is being assessed, record the visible texture and keep the packaging closed between uses. Any shelf-life, storage or quality claim for a specific product needs review before publication.',
           'For general honey education, crystallization is best presented as one of honey’s natural characteristics rather than as a failure of the product.',
         ]),
       }),

@@ -22,10 +22,10 @@ export default function HomePage() {
   return (
     <>
       <PageHeader
-        eyebrow={`HONIESH · ${BRAND_IDENTITY.brandEssence}`}
+        eyebrow={`Honeish · ${BRAND_IDENTITY.brandEssence}`}
         title={BRAND_IDENTITY.tagline}
         description={`${BRAND_IDENTITY.positioning} ${BRAND_IDENTITY.mission} Confirmed specifications stay visible while formulation, final imagery and genuine case-study evidence are clearly marked as pending.`}
-        visual={<EditorialVisual visualId="honeycomb" label="HONIESH brand introduction" large />}
+        visual={<EditorialVisual visualId="honeycomb" label="Honeish brand introduction" large />}
       >
         <div className="page-header__actions">
           <Button href={hrefFor(ROUTES.products)}>Explore the collection</Button>
@@ -90,12 +90,12 @@ export default function HomePage() {
         id="story"
         eyebrow="04 / Our story"
         title="Approved identity, honest boundaries"
-        description="The HONIESH story page presents the approved brand position while clearly separating confirmed identity from evidence still pending."
+        description="The Honeish story page presents the approved brand position while clearly separating confirmed identity from evidence still pending."
         variant="split"
         tinted
       >
         <div className="story-preview">
-          <EditorialVisual visualId="texture" label="HONIESH story preview" />
+          <EditorialVisual visualId="texture" label="Honeish story preview" />
           <div className="story-preview__content">
             <p>
               Confirmed today: tagline, brand essence, mission, vision, values, personality, five flavour concepts and
@@ -168,7 +168,7 @@ export default function HomePage() {
           </div>
           <div className="cta-panel__actions">
             <Button href={hrefFor(ROUTES.products)}>Browse products</Button>
-            <Button href={hrefFor(ROUTES.contact)} variant="secondary">Contact HONIESH</Button>
+            <Button href={hrefFor(ROUTES.contact)} variant="secondary">Contact Honeish</Button>
           </div>
         </div>
       </Section>
