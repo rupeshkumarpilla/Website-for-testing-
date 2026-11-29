@@ -1,6 +1,6 @@
 export const SITE = {
-  name: 'Honeish',
-  description: 'Honeish — Natures Promise.',
+  name: 'HONIESH',
+  description: 'HONIESH — Honey, thoughtfully brought to everyday life.',
   origin: 'https://rupeshkumarpilla.github.io',
 };
 

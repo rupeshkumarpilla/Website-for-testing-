@@ -31,6 +31,16 @@ export default function ProductsPage({ packagingId = null }) {
     return true;
   }), [flavour, packaging, size]);
 
+  // Determine hero visual based on packaging filter selection
+  const heroPackagingId = packaging !== 'all' ? packaging : 'glass-jars';
+  const heroVisualLabel = (() => {
+    if (packaging === 'all') return 'HONIESH Product Collection';
+    if (packaging === 'glass-jars') return 'HONIESH Glass Jar Collection';
+    if (packaging === 'honey-sticks') return 'HONIESH Honey Stick Collection';
+    if (packaging === 'portion-packs') return 'HONIESH Portion Pack Collection';
+    return 'HONIESH Product Collection';
+  })();
+
   const setCategoryUrl = (nextPackaging) => {
     const nextPath = nextPackaging === 'all'
       ? ROUTES.products
@@ -64,9 +74,9 @@ export default function ProductsPage({ packagingId = null }) {
     <>
       <PageHeader
         eyebrow="Our Honey"
-        title="HONIESH product collection"
+        title="Our Honey Collection"
         description={`Explore ${CATALOGUE_SUMMARY.totalConfigurations} flavour and packaging configurations across glass jars, honey sticks and portion packs. Packaging shown is illustrative while final product photography is pending.`}
-        visual={<ProductVisual packagingId="glass-jars" label="HONIESH glass jar collection" large />}
+        visual={<ProductVisual packagingId={heroPackagingId} label={heroVisualLabel} large />}
       />
 
       <Section
@@ -82,6 +92,7 @@ export default function ProductsPage({ packagingId = null }) {
               type="button"
               className={`category-chip${packaging === item.id ? ' is-active' : ''}`}
               aria-pressed={packaging === item.id}
+              aria-label={item.id === 'all' ? 'Show all products' : `Filter by ${item.label}`}
               onClick={() => handleChange('packaging', item.id)}
             >
               {item.label}
@@ -138,6 +149,7 @@ export default function ProductsPage({ packagingId = null }) {
               className="flavour-chip"
               style={{ '--product-accent': item.accentColor, '--product-accent-soft': item.accentSoft }}
               aria-pressed={flavour === item.id}
+              aria-label={`Filter products by ${item.name} honey`}
               onClick={() => {
                 setFlavour(item.id);
                 document.getElementById('catalogue')?.scrollIntoView({ block: 'start' });

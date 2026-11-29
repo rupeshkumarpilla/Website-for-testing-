@@ -135,59 +135,6 @@
   filter: drop-shadow(0 4px 8px rgba(33, 31, 26, 0.25)) brightness(1.1);
 }
 
-/* Navigation links - Editorial style */
-
-.nav-link {
-  position: relative;
-  padding: 0 var(--space-1);
-  color: var(--color-navbar);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: color var(--transition-nav);
-  white-space: nowrap;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.25rem;
-  height: 1px;
-  background: var(--color-brass);
-  transform: scaleX(0);
-  transition: transform var(--transition-nav), opacity var(--transition-nav);
-  opacity: 0;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  color: var(--color-ink);
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
-
-.nav-link.is-active::after {
-  background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-brass-bright) 100%);
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
-
-.nav-link.is-active::after {
-  background: linear-gradient(90deg, var(--color-brass) 0%, var(--color-brass-bright) 100%);
-}
-
 /* Mobile menu toggle - Editorial circle */
 
 .nav-toggle {
@@ -350,7 +297,7 @@
 .section__eyebrow {
   margin-bottom: var(--space-3);
   color: var(--color-brass);
-  font-size: var(--text-xs);
+  font-size: 0.8125rem;  /* 13px for section eyebrows */
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
@@ -408,7 +355,7 @@
   gap: var(--space-3);
   margin-bottom: var(--space-4);
   color: var(--color-brass);
-  font-size: var(--text-xs);
+  font-size: 0.8125rem;  /* 13px for hero eyebrow */
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
