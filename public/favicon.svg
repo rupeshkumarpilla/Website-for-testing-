@@ -1,11 +1,358 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+svg_code = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
   <defs>
-    <linearGradient id="honiesh-favicon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d9b76b" />
-      <stop offset="1" stop-color="#8a6d3b" />
+    <!-- Gold Frame Gradient -->
+    <linearGradient id="goldFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7D060"/>
+      <stop offset="30%" stop-color="#D99B16"/>
+      <stop offset="65%" stop-color="#FFE28A"/>
+      <stop offset="100%" stop-color="#B87A08"/>
     </linearGradient>
+
+    <!-- Honeycomb Base Gradient -->
+    <linearGradient id="combBase" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F6BA33"/>
+      <stop offset="45%" stop-color="#D98B14"/>
+      <stop offset="85%" stop-color="#B36506"/>
+      <stop offset="100%" stop-color="#8F4C02"/>
+    </linearGradient>
+
+    <!-- Honeycomb Inner Cell Gradient -->
+    <linearGradient id="cellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7D3E02"/>
+      <stop offset="55%" stop-color="#B86B0A"/>
+      <stop offset="100%" stop-color="#E59819"/>
+    </linearGradient>
+
+    <!-- Liquid Honey Drip Gradient -->
+    <linearGradient id="honeyDrip" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="22%" stop-color="#FFD038"/>
+      <stop offset="65%" stop-color="#F09A0E"/>
+      <stop offset="100%" stop-color="#C46D04"/>
+    </linearGradient>
+
+    <!-- Bee Body Gradient -->
+    <linearGradient id="beeGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE14D"/>
+      <stop offset="60%" stop-color="#F5A614"/>
+      <stop offset="100%" stop-color="#C77406"/>
+    </linearGradient>
+
+    <linearGradient id="beeStripe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A270B"/>
+      <stop offset="50%" stop-color="#2B1404"/>
+      <stop offset="100%" stop-color="#170901"/>
+    </linearGradient>
+
+    <!-- Translucent Wing Gradient (Adaptable to any background) -->
+    <linearGradient id="wingGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="60%" stop-color="#FFF8E6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <!-- Adaptive Soft Drop Shadow -->
+    <filter id="logoShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1F1200" flood-opacity="0.28"/>
+    </filter>
+
+    <filter id="dripShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5C2D00" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- Honeycomb Pattern -->
+    <pattern id="hexPattern" width="48" height="41.57" patternUnits="userSpaceOnUse">
+      <rect width="48" height="41.57" fill="url(#combBase)"/>
+      <!-- Hex Cell 1 -->
+      <polygon points="12,3 22,8.77 22,20.32 12,26.09 2,20.32 2,8.77" fill="url(#cellGrad)" stroke="#FAD06C" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Hex Cell 2 -->
+      <polygon points="36,3 46,8.77 46,20.32 36,26.09 26,20.32 26,8.77" fill="url(#cellGrad)" stroke="#FAD06C" stroke-width="2.6" stroke-linejoin="round"/>
+      <!-- Offset Hex Cell Bottom -->
+      <polygon points="24,23.78 34,29.55 34,41.1 24,46.87 14,41.1 14,29.55" fill="url(#cellGrad)" stroke="#FAD06C" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="0,23.78 10,29.55 10,41.1 0,46.87 -10,41.1 -10,29.55" fill="url(#cellGrad)" stroke="#FAD06C" stroke-width="2.6" stroke-linejoin="round"/>
+      <polygon points="48,23.78 58,29.55 58,41.1 48,46.87 38,41.1 38,29.55" fill="url(#cellGrad)" stroke="#FAD06C" stroke-width="2.6" stroke-linejoin="round"/>
+    </pattern>
+
+    <!-- Clip Path for the Letter H -->
+    <clipPath id="letterHClip">
+      <path d="M 218 192
+               C 202 192, 192 204, 194 222
+               C 198 250, 224 265, 224 295
+               L 224 525
+               C 224 552, 192 562, 192 588
+               C 192 608, 212 614, 238 614
+               L 342 614
+               C 368 614, 382 604, 382 586
+               C 382 562, 356 552, 356 525
+               L 356 452
+               C 356 440, 366 434, 400 434
+               C 434 434, 444 440, 444 452
+               L 444 525
+               C 444 552, 418 562, 418 586
+               C 418 604, 432 614, 458 614
+               L 562 614
+               C 588 614, 608 608, 608 588
+               C 608 562, 576 552, 576 525
+               L 576 295
+               C 576 265, 602 250, 606 222
+               C 608 204, 598 192, 582 192
+               L 462 192
+               C 444 192, 436 206, 438 224
+               C 440 245, 446 265, 446 295
+               L 446 332
+               C 446 346, 432 352, 400 352
+               C 368 352, 354 346, 354 332
+               L 354 295
+               C 354 265, 360 245, 362 224
+               C 364 206, 356 192, 338 192 Z"/>
+    </clipPath>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#121212" />
-  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#honiesh-favicon)" />
-  <path d="M19 47V17h7v11h12V17h7v30h-7V35H26v12z" fill="#121212" />
-</svg>
+
+  <!-- Transparent Background by default (no background rect) -->
+
+  <!-- Outer Golden Hexagon Frame (open near top-right for bee) -->
+  <g filter="url(#logoShadow)">
+    <path d="M 465 88
+             L 412 58
+             Q 400 51, 388 58
+             L 142 198
+             Q 130 205, 130 219
+             L 130 581
+             Q 130 595, 142 602
+             L 388 742
+             Q 400 749, 412 742
+             L 658 602
+             Q 670 595, 670 581
+             L 670 255"
+          fill="none"
+          stroke="url(#goldFrame)"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Honeycomb Letter H -->
+  <g filter="url(#logoShadow)">
+    <g clip-path="url(#letterHClip)">
+      <rect x="180" y="180" width="440" height="450" fill="url(#hexPattern)"/>
+      <!-- 3D Inner Rim Lighting & Depth Shading -->
+      <path d="M 218 192
+               C 202 192, 192 204, 194 222
+               C 198 250, 224 265, 224 295
+               L 224 525
+               C 224 552, 192 562, 192 588
+               C 192 608, 212 614, 238 614
+               L 342 614
+               C 368 614, 382 604, 382 586
+               C 382 562, 356 552, 356 525
+               L 356 452
+               C 356 440, 366 434, 400 434
+               C 434 434, 444 440, 444 452
+               L 444 525
+               C 444 552, 418 562, 418 586
+               C 418 604, 432 614, 458 614
+               L 562 614
+               C 588 614, 608 608, 608 588
+               C 608 562, 576 552, 576 525
+               L 576 295
+               C 576 265, 602 250, 606 222
+               C 608 204, 598 192, 582 192
+               L 462 192
+               C 444 192, 436 206, 438 224
+               C 440 245, 446 265, 446 295
+               L 446 332
+               C 446 346, 432 352, 400 352
+               C 368 352, 354 346, 354 332
+               L 354 295
+               C 354 265, 360 245, 362 224
+               C 364 206, 356 192, 338 192 Z"
+            fill="none"
+            stroke="#592C00"
+            stroke-opacity="0.45"
+            stroke-width="14"/>
+      <path d="M 218 192
+               C 202 192, 192 204, 194 222
+               C 198 250, 224 265, 224 295
+               L 224 525
+               C 224 552, 192 562, 192 588
+               C 192 608, 212 614, 238 614
+               L 342 614
+               C 368 614, 382 604, 382 586
+               C 382 562, 356 552, 356 525
+               L 356 452
+               C 356 440, 366 434, 400 434
+               C 434 434, 444 440, 444 452
+               L 444 525
+               C 444 552, 418 562, 418 586
+               C 418 604, 432 614, 458 614
+               L 562 614
+               C 588 614, 608 608, 608 588
+               C 608 562, 576 552, 576 525
+               L 576 295
+               C 576 265, 602 250, 606 222
+               C 608 204, 598 192, 582 192
+               L 462 192
+               C 444 192, 436 206, 438 224
+               C 440 245, 446 265, 446 295
+               L 446 332
+               C 446 346, 432 352, 400 352
+               C 368 352, 354 346, 354 332
+               L 354 295
+               C 354 265, 360 245, 362 224
+               C 364 206, 356 192, 338 192 Z"
+            fill="none"
+            stroke="#FFE58F"
+            stroke-opacity="0.55"
+            stroke-width="4"/>
+    </g>
+
+    <!-- Left Top Dripping Honey Glaze -->
+    <g filter="url(#dripShadow)">
+      <path d="M 184 226
+               C 182 200, 198 188, 224 188
+               L 334 188
+               C 358 188, 368 202, 366 226
+               L 365 266
+               C 365 280, 352 280, 352 266
+               L 352 246
+               C 352 232, 314 232, 314 252
+               L 314 334
+               C 314 352, 294 352, 294 334
+               L 294 264
+               C 294 246, 266 246, 266 262
+               L 266 274
+               C 266 286, 248 286, 248 274
+               L 248 256
+               C 248 242, 212 242, 212 264
+               L 212 328
+               C 212 346, 192 346, 192 328
+               L 192 254
+               C 188 246, 185 236, 184 226 Z"
+            fill="url(#honeyDrip)"/>
+      <!-- Glossy Highlights on Left Honey -->
+      <path d="M 200 212 C 204 198, 224 196, 252 197" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <path d="M 294 198 C 316 196, 338 198, 348 208" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+      <path d="M 301 278 L 301 332" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+      <path d="M 199 275 L 199 325" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Right Top Dripping Honey Glaze -->
+    <g filter="url(#dripShadow)">
+      <path d="M 434 226
+               C 432 202, 442 188, 466 188
+               L 576 188
+               C 602 188, 618 200, 616 226
+               C 615 238, 611 248, 608 256
+               L 608 304
+               C 608 320, 590 320, 590 304
+               L 590 264
+               C 590 248, 524 248, 524 268
+               L 524 296
+               C 524 312, 506 312, 506 296
+               L 506 258
+               C 506 242, 462 242, 462 262
+               L 462 306
+               C 462 322, 444 322, 444 306
+               L 444 252
+               C 438 244, 435 236, 434 226 Z"
+            fill="url(#honeyDrip)"/>
+      <!-- Glossy Highlights on Right Honey -->
+      <path d="M 450 212 C 455 198, 476 196, 506 197" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <path d="M 550 198 C 574 196, 594 199, 602 210" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+      <path d="M 513 266 L 513 295" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <path d="M 451 270 L 451 304" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Dotted Heart Flight Trail -->
+  <path d="M 614 172
+           C 644 185, 676 172, 682 146
+           C 686 128, 666 120, 658 134
+           C 650 120, 630 128, 634 146
+           C 640 172, 686 196, 680 226
+           C 674 250, 646 254, 626 244"
+        fill="none"
+        stroke="#B86B0A"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-dasharray="5 6"/>
+
+  <!-- Cute Cartoon Bee -->
+  <g transform="translate(462, 65)" filter="url(#logoShadow)">
+    <!-- Back Wing -->
+    <path d="M 74 44 C 72 8, 92 -12, 106 4 C 116 16, 102 38, 78 48 Z"
+          fill="url(#wingGrad)" stroke="#9E7E56" stroke-width="1.5"/>
+    <path d="M 78 44 Q 92 22, 101 8" fill="none" stroke="#9E7E56" stroke-width="1" opacity="0.6"/>
+
+    <!-- Motion Lines around Wings -->
+    <path d="M 64 26 Q 66 10, 74 2" fill="none" stroke="#B88B4A" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 142 22 Q 148 34, 144 46" fill="none" stroke="#B88B4A" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Bee Legs -->
+    <path d="M 52 94 Q 44 106, 32 104" fill="none" stroke="#2B1404" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 68 98 Q 66 114, 54 114" fill="none" stroke="#2B1404" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 84 98 Q 88 122, 98 126" fill="none" stroke="#2B1404" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M 98 94 Q 106 126, 118 134" fill="none" stroke="#2B1404" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Bee Abdomen / Body -->
+    <g transform="rotate(-10, 92, 74)">
+      <ellipse cx="94" cy="74" rx="44" ry="33" fill="url(#beeGold)"/>
+      <!-- Stripes clipped to abdomen -->
+      <clipPath id="beeBodyClip">
+        <ellipse cx="94" cy="74" rx="44" ry="33"/>
+      </clipPath>
+      <g clip-path="url(#beeBodyClip)">
+        <path d="M 64 38 Q 74 74, 64 110 L 80 110 Q 90 74, 80 38 Z" fill="url(#beeStripe)"/>
+        <path d="M 94 38 Q 104 74, 94 110 L 112 110 Q 122 74, 112 38 Z" fill="url(#beeStripe)"/>
+        <path d="M 124 42 Q 132 74, 124 106 L 144 106 L 144 42 Z" fill="url(#beeStripe)"/>
+      </g>
+      <!-- Stinger -->
+      <polygon points="136,72 146,76 136,80" fill="#2B1404"/>
+    </g>
+
+    <!-- Front Wing -->
+    <path d="M 76 48 C 94 16, 134 2, 142 20 C 148 34, 122 52, 82 54 Z"
+          fill="url(#wingGrad)" stroke="#8C6B43" stroke-width="1.6"/>
+    <!-- Wing Veins -->
+    <path d="M 80 50 Q 112 32, 136 22" fill="none" stroke="#8C6B43" stroke-width="1.1" opacity="0.65"/>
+    <path d="M 102 38 Q 116 40, 128 36" fill="none" stroke="#8C6B43" stroke-width="1" opacity="0.55"/>
+    <path d="M 94 43 Q 104 28, 118 18" fill="none" stroke="#8C6B43" stroke-width="1" opacity="0.55"/>
+
+    <!-- Antennae -->
+    <path d="M 38 46 Q 28 24, 12 28" fill="none" stroke="#2B1404" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="11" cy="28" r="3.2" fill="#2B1404"/>
+    <path d="M 52 44 Q 50 22, 38 16" fill="none" stroke="#2B1404" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="37" cy="16" r="3.2" fill="#2B1404"/>
+
+    <!-- Bee Head -->
+    <circle cx="44" cy="68" r="28" fill="url(#beeGold)"/>
+    <!-- Top Head Highlight -->
+    <ellipse cx="42" cy="48" rx="14" ry="6" fill="#FFF4A3" opacity="0.7"/>
+
+    <!-- Left Eye (Perspective) -->
+    <ellipse cx="26" cy="62" rx="7" ry="10.5" fill="#FFFFFF" stroke="#4A270B" stroke-width="1.5"/>
+    <ellipse cx="24.5" cy="63" rx="4.5" ry="7" fill="#1F0E03"/>
+    <circle cx="23" cy="60" r="2" fill="#FFFFFF"/>
+
+    <!-- Right Eye (Main) -->
+    <ellipse cx="46" cy="64" rx="9" ry="12" fill="#FFFFFF" stroke="#4A270B" stroke-width="1.5"/>
+    <ellipse cx="44" cy="65" rx="5.8" ry="8.2" fill="#1F0E03"/>
+    <circle cx="42" cy="61" r="2.6" fill="#FFFFFF"/>
+
+    <!-- Eyebrows -->
+    <path d="M 20 49 Q 26 45, 31 48" fill="none" stroke="#3B1D06" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 40 49 Q 48 45, 55 51" fill="none" stroke="#3B1D06" stroke-width="2.8" stroke-linecap="round"/>
+
+    <!-- Rosy Cheek -->
+    <ellipse cx="56" cy="76" rx="5.5" ry="3.5" fill="#E86F2C" opacity="0.45"/>
+
+    <!-- Cute Smile -->
+    <path d="M 27 77 Q 34 88, 43 79 Q 35 81, 27 77 Z" fill="#59150B"/>
+    <path d="M 30 81 Q 35 85, 40 81" fill="#E05348"/>
+  </g>
+</svg>'''
+
+with open("honeycomb-h-logo.svg", "w", encoding="utf-8") as f:
+    f.write(svg_code)
+
+print("SVG saved successfully.")
