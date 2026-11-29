@@ -1,7 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { SITE } from '../../config/site.js';
-import { NAV_ITEMS, hrefFor, ROUTES } from '../../config/routes.js';
+import { ROUTES } from '../../config/routes.js';
 import brandMark from '../../assets/brand-mark.svg';
+
+// Define navigation items with the required 7 links
+const NAV_ITEMS = [
+  { label: 'HOME', path: ROUTES.home },
+  { label: 'OUR HONEY', path: ROUTES.products },
+  { label: 'OUR STORY', path: ROUTES.about },
+  { label: 'USE CASES', path: ROUTES.useCases },
+  { label: 'CASE STUDIES', path: ROUTES.caseStudies },
+  { label: 'CONTACT', path: ROUTES.contact },
+];
+
+function hrefFor(path) {
+  const base = '/Website-for-testing-/';
+  return base + path.replace(/^\//, '');
+}
 
 export default function SiteHeader({ path }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -9,22 +24,22 @@ export default function SiteHeader({ path }) {
   const navRef = useRef(null);
   const toggleRef = useRef(null);
 
+  // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
   }, [path]);
 
+  // Scroll detection
   useEffect(() => {
     const handleScroll = () => {
-      const ScrollY = window.scrollY;
-      setScrolled(ScrollY > 50);
+      setScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Keyboard accessibility - Escape to close
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKeyDown = (event) => {
@@ -34,6 +49,7 @@ export default function SiteHeader({ path }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  // Click outside to close
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onDocumentClick = (event) => {
@@ -47,14 +63,60 @@ export default function SiteHeader({ path }) {
     return () => document.removeEventListener('click', onDocumentClick);
   }, [menuOpen]);
 
+  // Determine active route
+  const isActive = (itemPath) => {
+    if (itemPath === ROUTES.home) return path === itemPath;
+    return path === itemPath || path.startsWith(itemPath);
+  };
+
+  // Split navigation into left and right groups
+  const leftNav = NAV_ITEMS.slice(0, 3);  // HOME, OUR HONEY, OUR STORY
+  const rightNav = NAV_ITEMS.slice(3);    // USE CASES, CASE STUDIES, CONTACT
+
   return (
     <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="container site-header__inner">
-        <a className="brand" href={hrefFor(ROUTES.home)} aria-label={`${SITE.name} home`}>
+        {/* Left navigation group */}
+        <div className="nav-group nav-group--left">
+          {leftNav.map((item) => (
+            <a
+              key={item.path}
+              href={hrefFor(item.path)}
+              className={`nav-link${isActive(item.path) ? ' is-active' : ''}`}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        {/* Centered logo */}
+        <a
+          className="brand"
+          href={hrefFor(ROUTES.home)}
+          aria-label={`${SITE.name} home`}
+        >
           <img className="brand__mark" src={brandMark} alt="" aria-hidden="true" />
           <span className="brand__name">{SITE.name}</span>
         </a>
 
+        {/* Right navigation group */}
+        <div className="nav-group nav-group--right">
+          {rightNav.map((item) => (
+            <a
+              key={item.path}
+              href={hrefFor(item.path)}
+              className={`nav-link${isActive(item.path) ? ' is-active' : ''}`}
+              aria-current={isActive(item.path) ? 'page' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        {/* Mobile menu toggle */}
         <button
           type="button"
           ref={toggleRef}
@@ -69,6 +131,7 @@ export default function SiteHeader({ path }) {
           <span className="nav-toggle__bar" />
         </button>
 
+        {/* Mobile navigation */}
         <nav
           ref={navRef}
           id="primary-navigation"
@@ -76,23 +139,18 @@ export default function SiteHeader({ path }) {
           aria-label="Primary navigation"
         >
           <ul className="primary-nav__list">
-            {NAV_ITEMS.map((item) => {
-              const isActive = item.path === ROUTES.home
-                ? path === item.path
-                : path === item.path || path.startsWith(`${item.path}/`);
-              return (
-                <li key={item.path}>
-                  <a
-                    className={`primary-nav__link${isActive ? ' is-active' : ''}`}
-                    href={hrefFor(item.path)}
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
+            {NAV_ITEMS.map((item) => (
+              <li key={item.path}>
+                <a
+                  className={`nav-link${isActive(item.path) ? ' is-active' : ''}`}
+                  href={hrefFor(item.path)}
+                  aria-current={isActive(item.path) ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>
