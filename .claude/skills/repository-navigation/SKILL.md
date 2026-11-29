@@ -3,7 +3,6 @@ name: repository-navigation
 description: Navigate unfamiliar repositories efficiently by building a compact repo map, finding relevant files, tracing callers, and avoiding unnecessary context loading.
 license: MIT
 ---
-
 # Repository Navigation
 
 Use this skill when exploring a new or unfamiliar repository to understand its structure before making changes.

@@ -3,8 +3,6 @@ name: security-review
 description: Review Python, FastAPI, SQLAlchemy, Next.js, TypeScript and JavaScript code for security vulnerabilities, authorization flaws and unsafe data handling.
 license: MIT
 ---
-    - production-readiness
----
 
 # Security Review
 

@@ -5,12 +5,25 @@ import brandMark from '../../assets/brand-mark.svg';
 
 export default function SiteHeader({ path }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
   const toggleRef = useRef(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [path]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const ScrollY = window.scrollY;
+      setScrolled(ScrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -35,7 +48,7 @@ export default function SiteHeader({ path }) {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="container site-header__inner">
         <a className="brand" href={hrefFor(ROUTES.home)} aria-label={`${SITE.name} home`}>
           <img className="brand__mark" src={brandMark} alt="" aria-hidden="true" />

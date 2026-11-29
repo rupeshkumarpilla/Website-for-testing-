@@ -3,13 +3,6 @@ name: python-quality
 description: Write, review and refactor production-quality Python code with strong typing, safe error handling, testing, maintainability and clear architecture.
 license: MIT
 ---
-    - mcp-development
-    - multi-agent
-    - fine-tuning
-  conflicts_with:
-    - testing-and-debugging
-    - fastapi-backend
----
 
 # Python Quality
 

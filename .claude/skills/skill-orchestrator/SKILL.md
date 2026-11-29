@@ -4,8 +4,6 @@ description: Select the right lead skill and supporting skills for a task, reduc
 license: MIT
 ---
 
-# Skill Orchestrator
-
 Use this skill when starting any task that requires choosing which skills to activate. The objective is to select the correct skill combination while avoiding excessive overlap, verbosity, and over-cautious output.
 
 ## Core Rule

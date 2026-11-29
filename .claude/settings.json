@@ -94,8 +94,7 @@
       "DEVELOPMENT.md": "allow",
       "CLAUDE.md": "allow",
       ".claude/agents/**": "allow",
-      ".claude/skills/**": "allow",
-      "tests/**": "ask"
+      ".claude/skills/**": "allow"
     },
     "edit": {
       "src/**": "allow",
@@ -108,14 +107,6 @@
       "README.md": "allow",
       "DEVELOPMENT.md": "allow",
       "CLAUDE.md": "allow"
-    },
-    "bash": {
-      "read": {
-        "*": "allow"
-      },
-      "write": {
-        "*": "deny"
-      }
     }
   },
   "mcp": {

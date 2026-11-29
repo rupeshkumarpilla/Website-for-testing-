@@ -32,61 +32,6 @@ Maintain the existing premium editorial design direction.
 - Soft Cream: `#F9F7F0`
 - Botanical Neutral: `#5D6251`
 
-## Product Packaging
-
-### Glass Jars
-- 250 g., 500 g., 1 litre (volume, not kg)
-
-### Honey Sticks
-- Cylindrical container with removable top lid
-- 20 individually packed sticks @ 8 g each = 160 g total
-
-### Hygienic Portion Packs
-- Plastic dispensing box, split-open format
-- 30 individually packed portions @ 8 g each = 240 g total
-
-## Five Proposed Flavours
-1. Original
-2. Ginger
-3. Lemon
-4. Cinnamon
-5. Cardamom
-
-These are proposed flavour concepts until actual formulations are confirmed.
-
-## Product Configuration Integrity
-
-There are 25 potential product configurations:
-- 15 Glass Jar configurations
-- 5 Honey Stick configurations
-- 5 Hygienic Portion Pack configurations
-
-Never duplicate product configurations.
-
-## Batch Certification Sticker
-
-Every HONIESH product box includes a batch certification sticker.
-
-This is a confirmed packaging feature.
-
-Never invent:
-- Certification authority
-- Certification standard
-- Laboratory testing results
-- Regulatory approval
-- Certification claims not verified by the user
-
-## Unconfirmed Information
-
-Never fabricate:
-- Product recipes, ingredients, nutritional values
-- Ingredient percentages, honey origins
-- Product purity claims, certifications
-- Company history, founder identity
-- Customer partnerships, testimonials, results
-- Public contact details, prices, availability
-- SKUs or barcodes
-
 ## GitHub Pages
 
 **Repository:** `rupeshkumarpilla/Website-for-testing-`
@@ -105,7 +50,6 @@ Preserve the existing deployment architecture and Git history.
 - Never use force-push, history rewriting, `git reset --hard`, `git clean`, amend or rebase without explicit authorization.
 - Only Build may request commit or push operations, and only after user approval.
 - Specialist agents must not commit or push.
-- Do not use "allow always" for commit or push operations.
 
 ---
 
@@ -128,8 +72,6 @@ The active website lives in `src/` and is built by Vite from `src/index.html`.
 - Phase 1 removed non-placeholder credential literals from legacy files
 - `.gitignore` excludes `.env`, `.env.local`, `.env.*`, `node_modules/`, `dist/`
 - No secret values have been printed during inspection
-- No credentials or external services added in Phase 2
-- Layer 3 added no dependencies; imagery is local inline SVG
 
 ---
 
@@ -139,30 +81,22 @@ The active website lives in `src/` and is built by Vite from `src/index.html`.
 - Centralized site identity, route manifest, navigation
 - Responsive header with accessible mobile menu, Escape-to-close
 - Site shell with skip link, semantic landmarks, footer
-- Reusable UI components, render-error boundary
-- Placeholder pages, layered CSS architecture, brand mark
 
 ### Layer 2 - Content Structure (complete)
 - Centralized replaceable company copy in `src/config/content.js`
 - Expanded Home, About, Contact pages with placeholders
-- Non-connected contact form, TextArea primitive
-- Contact detail placeholders (email, phone, address)
 
 ### Layer 3 - Visual Design (complete)
 - Premium editorial design language established
 - Expanded `src/styles/tokens.css` with semantic colors, typography, spacing
-- Refined PageHeader and Section components
-- Local abstract hero motif SVG, refined styling
 
 ### Layer 4 - Interactions (complete)
 - Route-view fade-and-rise transitions
 - Focus management on route changes
-- Mobile nav close on outside click/tap
-- Card hover lift and shadow transitions
 
 ### Layer 5 - QA & Optimization (complete)
 - `loading="lazy"` and `decoding="async"` on images
-- Verified production build prerenders 25 canonical routes plus 404, sitemap, robots.txt
+- Verified 25 prerendered routes plus 404, sitemap, robots.txt
 
 ---
 
@@ -179,35 +113,3 @@ The active website lives in `src/` and is built by Vite from `src/index.html`.
 - `npm run test` - Vitest unit tests
 - `npm run lint` - ESLint with React, Hooks, accessibility
 - `npm run typecheck` - TypeScript no-emit over JS source
-
----
-
-## Remaining Information Required
-
-- Approved company description
-- Approved capabilities or services list
-- Products (if HONIESH has any)
-- Contact email, phone and address
-- Whether login placeholder should remain, become a real feature, or be removed
-
----
-
-## Known Limitations
-
-- Clean prerendered static URLs; legacy `#/` URLs migrated on load; no hash routing
-- No data loading; loading states not implemented
-- Login and contact forms only report backend flows not connected
-- Legacy ROOZ files no longer exist
-
----
-
-## Available Scripts
-
-```bash
-npm run dev      # Development server
-npm run build    # Production build and prerender
-npm run preview  # Preview production build
-npm run test     # Run Vitest tests
-npm run lint     # Run ESLint
-npm run typecheck  # Run TypeScript check
-```

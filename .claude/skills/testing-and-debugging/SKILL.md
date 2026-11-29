@@ -3,9 +3,6 @@ name: testing-and-debugging
 description: Debug defects systematically, reproduce failures, identify root causes, add focused regression tests, and verify fixes safely across Python, FastAPI, SQLAlchemy, Next.js and TypeScript projects.
 license: MIT
 ---
-  conflicts_with:
-    - python-quality
----
 
 # Testing and Debugging
 

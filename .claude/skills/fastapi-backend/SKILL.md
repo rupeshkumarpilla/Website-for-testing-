@@ -3,9 +3,6 @@ name: fastapi-backend
 description: Build, review and debug production FastAPI services, including routing, validation, authentication, SQLAlchemy, background tasks, streaming and external integrations.
 license: MIT
 ---
-    - sqlalchemy-postgres
-    - python-quality
----
 
 # FastAPI Backend
 

@@ -3,7 +3,6 @@ name: mcp-development
 description: Build, test, debug and deploy MCP (Model Context Protocol) servers with Python or TypeScript, covering tool and resource definitions, transports, security, testing and deployment.
 license: MIT
 ---
-
 # MCP Development
 
 Use this skill when building, testing, debugging, or deploying an MCP (Model Context Protocol) server — a server that implements the Model Context Protocol to expose tools, resources, and prompts to AI agents.
