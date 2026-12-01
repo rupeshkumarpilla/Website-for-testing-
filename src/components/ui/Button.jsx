@@ -1,17 +1,33 @@
+import { motion } from 'framer-motion';
+
 export default function Button({ variant = 'primary', href, className = '', children, ...props }) {
   const classes = `button button--${variant} ${className}`.trim();
 
   if (href) {
     return (
-      <a className={classes} href={href} {...props}>
+      <motion.a
+        className={classes}
+        href={href}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ duration: 0.2 }}
+        {...props}
+      >
         {children}
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <button type="button" className={classes} {...props}>
+    <motion.button
+      type="button"
+      className={classes}
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ duration: 0.2 }}
+      {...props}
+    >
       {children}
-    </button>
+    </motion.button>
   );
 }

@@ -115,6 +115,20 @@
   --honeycomb-pattern-double: url("data:image/svg+xml,%3Csvg width='52' height='45' viewBox='0 0 52 45' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M26 0l13 7.5v15L26 30l-13-7.5v-15L26 0zm0 2l-12 6.928v13.856l12 6.928 12-6.928v-13.856l-12-6.928z' fill='%23b3935c' fill-opacity='0.12' fill-rule='evenodd'/%3E%3C/svg%3E");
   --honeycomb-pattern-triple: url("data:image/svg+xml,%3Csvg width='52' height='45' viewBox='0 0 52 45' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M26 0l13 7.5v15L26 30l-13-7.5v-15L26 0zm0 2l-12 6.928v13.856l12 6.928 12-6.928v-13.856l-12-6.928z' fill='%23b3935c' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E");
 
+/* Honey-inspired visual effects */
+
+/* Subtle honey background gradient for page body */
+--honey-background: radial-gradient(at 25% 20%, var(--color-brass-bright) 0%, var(--color-ink) 100%);
+
+/* Subtle honeycomb overlay texture */
+--honeycomb-overlay: var(--honeycomb-pattern);
+--honeycomb-overlay-double: var(--honeycomb-pattern-double);
+--honeycomb-overlay-triple: var(--honeycomb-pattern-triple);
+
+/* Soft organic shape for decorative accent */
+--honey-accent-shape: absolute;
+--honey-accent-opacity: 0.04;
+
   --nav-height-desktop: 84px;
   --nav-height-mobile: 72px;
   --nav-height-collapsed: 64px;

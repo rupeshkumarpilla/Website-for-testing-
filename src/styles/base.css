@@ -13,7 +13,8 @@ body {
   min-width: 320px;
   background-color: var(--color-page);
   background-image: radial-gradient(circle at 12% -10%, rgba(215, 184, 120, 0.12), transparent 34rem),
-    radial-gradient(circle at 92% 4%, rgba(22, 21, 15, 0.05), transparent 30rem);
+    radial-gradient(circle at 92% 4%, rgba(22, 21, 15, 0.05), transparent 30rem),
+    var(--honeycomb-overlay);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--font-size-base);

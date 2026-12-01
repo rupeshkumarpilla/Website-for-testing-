@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { SITE } from '../../config/site.js';
 import { ROUTES } from '../../config/routes.js';
 import brandMark from '../../assets/brand-mark.svg';
@@ -79,15 +80,20 @@ export default function SiteHeader({ path }) {
         {/* Left navigation group */}
         <div className="nav-group nav-group--left">
           {leftNav.map((item) => (
-            <a
+            <motion.a
               key={item.path}
               href={hrefFor(item.path)}
               className={`nav-link${isActive(item.path) ? ' is-active' : ''}`}
               aria-current={isActive(item.path) ? 'page' : undefined}
               onClick={() => setMenuOpen(false)}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ type: "tween", duration: 0.6, delay: item.index * 0.1 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {item.label}
-            </a>
+            </motion.a>
           ))}
         </div>
 
@@ -104,15 +110,20 @@ export default function SiteHeader({ path }) {
         {/* Right navigation group */}
         <div className="nav-group nav-group--right">
           {rightNav.map((item) => (
-            <a
+            <motion.a
               key={item.path}
               href={hrefFor(item.path)}
               className={`nav-link${isActive(item.path) ? ' is-active' : ''}`}
               aria-current={isActive(item.path) ? 'page' : undefined}
               onClick={() => setMenuOpen(false)}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ type: "tween", duration: 0.6, delay: item.index * 0.1 + 0.2 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {item.label}
-            </a>
+            </motion.a>
           ))}
         </div>
 
@@ -141,14 +152,19 @@ export default function SiteHeader({ path }) {
           <ul className="primary-nav__list">
             {NAV_ITEMS.map((item) => (
               <li key={item.path}>
-                <a
+                <motion.a
                   className={`nav-link${isActive(item.path) ? ' is-active' : ''}`}
                   href={hrefFor(item.path)}
                   aria-current={isActive(item.path) ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ type: "tween", duration: 0.6, delay: item.index * 0.1 + 0.4 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   {item.label}
-                </a>
+                </motion.a>
               </li>
             ))}
           </ul>

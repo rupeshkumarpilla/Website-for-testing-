@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { FLAVOUR_BY_ID } from '../../data/flavours.js';
 import { productDetailHref } from '../../config/routes.js';
 import brandMark from '../../assets/brand-mark.svg';
@@ -15,9 +16,21 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <article className="product-card" data-configuration-key={product.configurationKey} style={style}>
+    <motion.article
+      className="product-card"
+      data-configuration-key={product.configurationKey}
+      style={style}
+      whileHover={{ y: -8, transition: { duration: 0.3 } }}
+      whileTap={{ scale: 0.98 }}
+      onclick="window.scrollTo(0, 0)"
+    >
       <div className="product-card__visual">
-        <ProductVisual packagingId={product.packagingId} product={product} label={product.displayName} />
+        <ProductVisual
+          packagingId={product.packagingId}
+          product={product}
+          label={product.displayName}
+          whileHover={{ scale: 1.02 }}
+        />
       </div>
       <div className="product-card__body">
         <div className="product-card__brand">
@@ -50,6 +63,6 @@ export default function ProductCard({ product }) {
           View product
         </a>
       </div>
-    </article>
+    </motion.article>
   );
 }

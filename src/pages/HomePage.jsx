@@ -7,6 +7,7 @@ import PackagingFamilyCard from '../components/editorial/PackagingFamilyCard.jsx
 import ArticleCard from '../components/editorial/ArticleCard.jsx';
 import UseCaseCard from '../components/editorial/UseCaseCard.jsx';
 import CaseStudyCard from '../components/editorial/CaseStudyCard.jsx';
+import BrandMarquee from '../components/ui/BrandMarquee';
 import { BRAND_IDENTITY } from '../config/content.js';
 import { FLAVOURS } from '../data/flavours.js';
 import { PACKAGING_FAMILIES, PACKAGING_IDENTITY } from '../data/packaging.js';
@@ -19,7 +20,7 @@ export default function HomePage() {
   const featuredUseCases = USE_CASES.slice(0, 3);
   const featuredCaseStudies = CASE_STUDIES.slice(0, 2);
 
-  return (
+return (
     <>
       <PageHeader
         eyebrow={`HONIESH · ${BRAND_IDENTITY.brandEssence}`}
@@ -32,6 +33,10 @@ export default function HomePage() {
           <Button href={hrefFor(ROUTES.about)} variant="secondary">Read our story</Button>
         </div>
       </PageHeader>
+
+      <BrandMarquee
+        phrases={['Honey, thoughtfully brought to everyday life.', 'Five flavour concepts.', 'Three packaging families.']}
+      />
 
       <Section
         id="brand-statement"

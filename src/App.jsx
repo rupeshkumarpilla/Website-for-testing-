@@ -13,6 +13,7 @@ import CaseStudiesPage from './pages/CaseStudiesPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
+import CustomCursor from './components/ui/CustomCursor';
 import { useAppRoute } from './utils/useAppRoute.js';
 import { useDocumentMetadata } from './utils/useDocumentMetadata.js';
 
@@ -51,6 +52,7 @@ export default function App({ initialRoute }) {
       <div className="route-view" key={route.id}>
         <Page {...route.props} />
       </div>
+      <CustomCursor />
     </SiteLayout>
   );
 }

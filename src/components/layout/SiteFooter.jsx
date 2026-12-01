@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { SITE } from '../../config/site.js';
 import { NAV_ITEMS, ROUTES, hrefFor } from '../../config/routes.js';
 import brandMark from '../../assets/brand-mark.svg';
@@ -14,11 +15,21 @@ export default function SiteFooter() {
           <ul className="site-footer__links">
             {NAV_ITEMS.map((item) => (
               <li key={item.path}>
-                <a href={hrefFor(item.path)}>{item.label}</a>
+                <a href={hrefFor(item.path)} className="footer-link"
+                   whileHover={{ scale: 1.03 }}
+                   whileTap={{ scale: 0.97 }}
+                >
+                  {item.label}
+                </a>
               </li>
             ))}
             <li>
-              <a href={hrefFor(ROUTES.login)}>Account access</a>
+              <a href={hrefFor(ROUTES.login)} className="footer-link"
+                 whileHover={{ scale: 1.03 }}
+                 whileTap={{ scale: 0.97 }}
+                >
+                Account access
+                </a>
             </li>
           </ul>
         </nav>
