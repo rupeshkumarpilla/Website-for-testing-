@@ -13,6 +13,10 @@
   --color-border: #ddd5c5;
   --color-border-soft: #eae4d8;
   --color-brass: #b3935c;
+
+/* Honeycomb animation */
+--hexagon-animation: hexagon-flow 20s linear infinite;
+--hexagon-animation-reduced: hexagon-flow 8s linear infinite;
   --color-brass-bright: #d2a04a;
   --color-brass-soft: #f1e8d5;
   --color-botanical: #5d6251;
